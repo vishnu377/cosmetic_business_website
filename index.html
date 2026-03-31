@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlowNature Cosmetics</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --green-dark:#1a3d2b;--green-mid:#2d6a4f;--green-light:#52b788;
+    --green-pale:#d8f3dc;--green-soft:#b7e4c7;--cream:#faf7f0;
+    --gold:#c9a84c;--text-dark:#1c1c1c;--text-mid:#4a5568;--white:#fff
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden}
+  nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(250,247,240,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(45,106,79,0.15);padding:0 2rem}
+  .nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-dark);letter-spacing:0.02em}
+  .logo span{color:var(--green-light)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;font-size:.875rem;font-weight:500;color:var(--text-mid);letter-spacing:0.03em;transition:color .2s}
+  .nav-links a:hover{color:var(--green-mid)}
+  .nav-cta{background:var(--green-mid);color:#fff;padding:.5rem 1.25rem;border-radius:50px;font-size:.875rem;font-weight:500;text-decoration:none;transition:background .2s}
+  .nav-cta:hover{background:var(--green-dark)}
+
+  section{padding:5rem 2rem}
+  .container{max-width:1100px;margin:auto}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,var(--cream) 0%,#e8f5e9 100%);padding-top:80px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;right:-10%;top:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(82,183,136,0.15),transparent 70%);border-radius:50%}
+  .hero::after{content:'';position:absolute;left:-5%;bottom:-15%;width:400px;height:400px;background:radial-gradient(circle,rgba(45,106,79,0.1),transparent 70%);border-radius:50%}
+  .hero-content{position:relative;z-index:1;max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .hero-tag{display:inline-block;background:var(--green-pale);color:var(--green-mid);font-size:.78rem;font-weight:500;padding:.35rem .9rem;border-radius:50px;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.25rem}
+  .hero h1{font-family:'Playfair Display',serif;font-size:3.2rem;line-height:1.2;color:var(--green-dark);margin-bottom:1.25rem}
+  .hero h1 em{font-style:italic;color:var(--green-light)}
+  .hero p{font-size:1.05rem;color:var(--text-mid);line-height:1.75;margin-bottom:2rem;font-weight:300}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--green-mid);color:#fff;padding:.75rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:.9rem;transition:all .25s;border:none;cursor:pointer}
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--green-mid);padding:.75rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:.9rem;border:1.5px solid var(--green-mid);transition:all .25s}
+  .btn-outline:hover{background:var(--green-pale)}
+  .hero-visual{position:relative}
+  .hero-card-main{background:#fff;border-radius:24px;padding:2.5rem;box-shadow:0 20px 60px rgba(45,106,79,0.12);border:1px solid rgba(82,183,136,0.2)}
+  .product-showcase{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .prod-item{background:var(--green-pale);border-radius:16px;padding:1.25rem;text-align:center;position:relative}
+  .prod-icon{font-size:2.2rem;margin-bottom:.5rem;display:block}
+  .prod-name{font-size:.8rem;font-weight:500;color:var(--green-dark)}
+  .prod-badge{position:absolute;top:-6px;right:-6px;background:var(--gold);color:#fff;font-size:.65rem;font-weight:500;padding:.2rem .5rem;border-radius:50px}
+  .hero-stats{display:flex;gap:1.5rem;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(82,183,136,0.2)}
+  .stat{text-align:center;flex:1}
+  .stat-num{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--green-mid);font-weight:600}
+  .stat-label{font-size:.72rem;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.05em}
+
+  /* SECTION TITLES */
+  .section-label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--green-light);font-weight:500;margin-bottom:.75rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--green-dark);margin-bottom:1rem;line-height:1.3}
+  .section-desc{color:var(--text-mid);font-size:1rem;line-height:1.75;max-width:540px;font-weight:300}
+  .divider{width:48px;height:3px;background:linear-gradient(90deg,var(--green-light),var(--green-pale));border-radius:2px;margin:.75rem 0 1.25rem}
+
+  /* ABOUT */
+  .about{background:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about-visual-wrap{position:relative}
+  .about-img-box{background:linear-gradient(135deg,var(--green-pale),var(--green-soft));border-radius:24px;height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+  .leaf-art{position:absolute;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  .leaf-art svg{width:280px;height:280px;opacity:0.25}
+  .about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--green-mid);color:#fff;border-radius:20px;padding:1.25rem 1.5rem;box-shadow:0 8px 24px rgba(45,106,79,0.3)}
+  .about-badge .big{font-family:'Playfair Display',serif;font-size:2rem;font-weight:600;display:block;line-height:1}
+  .about-badge .small{font-size:.75rem;opacity:.85;margin-top:.2rem}
+  .about-points{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+  .point{display:flex;align-items:flex-start;gap:.75rem}
+  .point-dot{width:8px;height:8px;background:var(--green-light);border-radius:50%;margin-top:.4rem;flex-shrink:0}
+  .point p{font-size:.95rem;color:var(--text-mid);line-height:1.6;font-weight:300}
+
+  /* PRODUCTS */
+  .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+  .prod-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid rgba(82,183,136,0.15);transition:all .3s;cursor:pointer}
+  .prod-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(45,106,79,0.1);border-color:var(--green-soft)}
+  .prod-card-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+  .prod-cat-tag{position:absolute;top:12px;left:12px;font-size:.7rem;font-weight:500;padding:.3rem .75rem;border-radius:50px;background:rgba(255,255,255,0.9);color:var(--green-mid);border:1px solid var(--green-soft)}
+  .prod-card-body{padding:1.25rem 1.5rem}
+  .prod-card-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--green-dark);margin-bottom:.4rem}
+  .prod-card-desc{font-size:.85rem;color:var(--text-mid);line-height:1.6;font-weight:300}
+  .prod-card-footer{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--green-pale);display:flex;align-items:center;justify-content:space-between}
+  .prod-label{font-size:.75rem;font-weight:500;color:var(--green-light);text-transform:uppercase;letter-spacing:.05em}
+  .prod-arrow{color:var(--green-mid);font-size:1rem}
+
+  /* WHY CHOOSE */
+  .why{background:var(--green-dark);color:#fff}
+  .why .section-label{color:var(--green-soft)}
+  .why .section-title{color:#fff}
+  .why .section-desc{color:rgba(255,255,255,.7)}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+  .why-card{background:rgba(255,255,255,.07);border-radius:20px;padding:2rem;border:1px solid rgba(255,255,255,.1);transition:all .3s}
+  .why-card:hover{background:rgba(255,255,255,.11);border-color:rgba(82,183,136,.4)}
+  .why-icon{width:48px;height:48px;background:rgba(82,183,136,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.25rem}
+  .why-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;margin-bottom:.6rem}
+  .why-desc{font-size:.875rem;color:rgba(255,255,255,.65);line-height:1.7;font-weight:300}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
+  .gal-item{border-radius:16px;overflow:hidden;position:relative;cursor:pointer}
+  .gal-item:nth-child(1),.gal-item:nth-child(4){grid-row:span 2}
+  .gal-box{border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;transition:transform .3s}
+  .gal-item:nth-child(1) .gal-box,.gal-item:nth-child(4) .gal-box{height:280px}
+  .gal-box{height:130px}
+  .gal-item:hover .gal-box{transform:scale(1.04)}
+  .gal-overlay{position:absolute;inset:0;background:rgba(26,61,43,0);transition:background .3s;border-radius:16px;display:flex;align-items:center;justify-content:center}
+  .gal-item:hover .gal-overlay{background:rgba(26,61,43,0.35)}
+  .gal-label{color:#fff;font-size:.8rem;font-weight:500;opacity:0;transition:opacity .3s;letter-spacing:.04em}
+  .gal-item:hover .gal-label{opacity:1}
+
+  /* CONTACT */
+  .contact{background:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
+  .contact-info{display:flex;flex-direction:column;gap:1.5rem}
+  .info-item{display:flex;align-items:flex-start;gap:1rem}
+  .info-icon{width:44px;height:44px;background:var(--green-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .info-text strong{display:block;font-size:.875rem;font-weight:500;color:var(--green-dark);margin-bottom:.25rem}
+  .info-text span{font-size:.875rem;color:var(--text-mid);font-weight:300}
+  .contact-form{display:flex;flex-direction:column;gap:1rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-group{display:flex;flex-direction:column;gap:.4rem}
+  .form-group label{font-size:.8rem;font-weight:500;color:var(--green-dark);letter-spacing:.03em}
+  .form-group input,.form-group select,.form-group textarea{border:1.5px solid rgba(82,183,136,.25);border-radius:10px;padding:.7rem 1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text-dark);background:#fafaf9;transition:border .2s;outline:none;resize:none}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green-mid);background:#fff}
+  .submit-btn{background:var(--green-mid);color:#fff;padding:.9rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;border:none;cursor:pointer;transition:all .25s;margin-top:.5rem}
+  .submit-btn:hover{background:var(--green-dark);transform:translateY(-2px)}
+
+  /* FOOTER */
+  footer{background:var(--green-dark);color:rgba(255,255,255,.7);padding:3rem 2rem 1.5rem}
+  .footer-inner{max-width:1100px;margin:auto}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;margin-bottom:.75rem}
+  .footer-logo span{color:var(--green-light)}
+  .footer-tagline{font-size:.85rem;line-height:1.7;font-weight:300;max-width:240px}
+  .footer-col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:1rem;font-weight:500}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+  .footer-col a{font-size:.875rem;color:rgba(255,255,255,.65);text-decoration:none;transition:color .2s;font-weight:300}
+  .footer-col a:hover{color:var(--green-soft)}
+  .footer-bottom{margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:rgba(255,255,255,.4)}
+
+  /* BG COLORS FOR SECTIONS */
+  .bg-g1{background:var(--green-pale)}
+  .bg-g2{background:var(--green-soft)}
+  .bg-g3{background:#c3e6cb}
+  .bg-g4{background:#a8d5b5}
+  .bg-g5{background:linear-gradient(135deg,var(--green-pale),var(--green-soft))}
+
+  @media(max-width:900px){
+    .hero-content,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-visual{display:none}
+    .products-grid,.why-grid{grid-template-columns:1fr 1fr}
+    .gallery-grid{grid-template-columns:1fr 1fr}
+    .gal-item:nth-child(1),.gal-item:nth-child(4){grid-row:auto}
+    .footer-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:600px){
+    .hero h1{font-size:2.2rem}
+    .products-grid,.why-grid{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">GlowNature <span>Cosmetics</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="hero-tag">🌿 ISO Certified Manufacturer</span>
+      <h1>Pure Beauty,<br><em>Crafted by Nature</em></h1>
+      <p>We manufacture premium cosmetic & beauty products with your brand label. From concept to finished product — your private label, our expertise, 100% natural ingredients.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Explore Products</a>
+        <a href="#contact" class="btn-outline">Partner With Us</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="product-showcase">
+          <div class="prod-item">
+            <span class="prod-icon">🧴</span>
+            <div class="prod-name">Face Serum</div>
+            <span class="prod-badge">New</span>
+          </div>
+          <div class="prod-item">
+            <span class="prod-icon">🫧</span>
+            <div class="prod-name">Body Lotion</div>
+          </div>
+          <div class="prod-item">
+            <span class="prod-icon">✨</span>
+            <div class="prod-name">Face Wash</div>
+          </div>
+          <div class="prod-item">
+            <span class="prod-icon">💆</span>
+            <div class="prod-name">Hair Oil</div>
+            <span class="prod-badge">Best</span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Products</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">200+</div>
+            <div class="stat-label">Brands</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual-wrap">
+        <div class="about-img-box">
+          <div class="leaf-art">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <path d="M100 10 C 140 40, 180 80, 160 130 C 140 170, 80 185, 60 160 C 30 130, 30 70, 60 40 C 70 20, 90 5, 100 10Z" fill="#2d6a4f"/>
+              <path d="M100 10 L 90 160" stroke="#1a3d2b" stroke-width="2" fill="none"/>
+              <path d="M90 60 C 70 55, 55 65, 50 80" stroke="#1a3d2b" stroke-width="1.5" fill="none"/>
+              <path d="M91 90 C 65 88, 48 100, 45 115" stroke="#1a3d2b" stroke-width="1.5" fill="none"/>
+              <path d="M92 50 C 115 44, 130 52, 135 67" stroke="#1a3d2b" stroke-width="1.5" fill="none"/>
+              <path d="M91 80 C 118 77, 135 90, 138 108" stroke="#1a3d2b" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2">
+            <div style="text-align:center">
+              <div style="font-size:4rem;margin-bottom:.5rem">🏭</div>
+              <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--green-dark);font-weight:600">State-of-the-Art Factory</div>
+              <div style="font-size:.8rem;color:var(--text-mid);margin-top:.25rem">GMP Certified Manufacturing</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <span class="big">15+</span>
+          <div class="small">Years of Excellence</div>
+        </div>
+      </div>
+      <div>
+        <span class="section-label">About Us</span>
+        <h2 class="section-title">Your Trusted Cosmetic Manufacturing Partner</h2>
+        <div class="divider"></div>
+        <p class="section-desc">We are a leading private label cosmetic manufacturer with a state-of-the-art facility. We produce high-quality beauty products under your brand name — helping businesses of all sizes launch their own cosmetic line with confidence.</p>
+        <div class="about-points">
+          <div class="point">
+            <div class="point-dot"></div>
+            <p>GMP & ISO certified manufacturing facility with advanced R&D lab for custom formulations</p>
+          </div>
+          <div class="point">
+            <div class="point-dot"></div>
+            <p>We use 100% natural, dermatologically tested, cruelty-free ingredients in all our products</p>
+          </div>
+          <div class="point">
+            <div class="point-dot"></div>
+            <p>Custom packaging, branding, and labeling — your logo, your design, our manufacturing expertise</p>
+          </div>
+          <div class="point">
+            <div class="point-dot"></div>
+            <p>Minimum order quantities starting from just 500 units — perfect for startups to large brands</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem">
+          <a href="#contact" class="btn-primary">Know More About Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="padding:5rem 2rem;background:var(--cream)">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:auto">
+      <span class="section-label">Our Products</span>
+      <h2 class="section-title">Premium Beauty Products<br>Under Your Brand</h2>
+      <div class="divider" style="margin:auto"></div>
+      <p class="section-desc" style="margin:auto">We manufacture a wide range of skincare, haircare, and personal care products. Every formula is crafted with the finest natural ingredients.</p>
+    </div>
+    <div class="products-grid">
+      <div class="prod-card">
+        <div class="prod-card-img bg-g1">
+          <span class="prod-cat-tag">Skincare</span>
+          <span style="font-size:3.5rem">🧴</span>
+        </div>
+        <div class="prod-card-body">
+          <div class="prod-card-name">Face Care Range</div>
+          <div class="prod-card-desc">Face wash, serums, moisturizers, toners, sunscreens — complete skincare solutions with natural botanical extracts.</div>
+          <div class="prod-card-footer">
+            <span class="prod-label">Private Label Available</span>
+            <span class="prod-arrow">→</span>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img bg-g2">
+          <span class="prod-cat-tag">Body Care</span>
+          <span style="font-size:3.5rem">🫧</span>
+        </div>
+        <div class="prod-card-body">
+          <div class="prod-card-name">Body Care Range</div>
+          <div class="prod-card-desc">Body lotions, scrubs, butter, shower gels — luxurious body care products enriched with vitamins & natural oils.</div>
+          <div class="prod-card-footer">
+            <span class="prod-label">Custom Formulation</span>
+            <span class="prod-arrow">→</span>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img bg-g3">
+          <span class="prod-cat-tag">Hair Care</span>
+          <span style="font-size:3.5rem">💆</span>
+        </div>
+        <div class="prod-card-body">
+          <div class="prod-card-name">Hair Care Range</div>
+          <div class="prod-card-desc">Shampoos, conditioners, hair oils, serums, and masks — complete hair care line with Ayurvedic herbal blends.</div>
+          <div class="prod-card-footer">
+            <span class="prod-label">Bulk Orders Welcome</span>
+            <span class="prod-arrow">→</span>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img bg-g4">
+          <span class="prod-cat-tag">Lip Care</span>
+          <span style="font-size:3.5rem">💋</span>
+        </div>
+        <div class="prod-card-body">
+          <div class="prod-card-name">Lip Care Range</div>
+          <div class="prod-card-desc">Lip balms, glosses, scrubs — moisturizing formulas with natural beeswax, shea butter & fruit extracts.</div>
+          <div class="prod-card-footer">
+            <span class="prod-label">Private Label Available</span>
+            <span class="prod-arrow">→</span>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img bg-g5">
+          <span class="prod-cat-tag">Eye Care</span>
+          <span style="font-size:3.5rem">👁️</span>
+        </div>
+        <div class="prod-card-body">
+          <div class="prod-card-name">Eye Care Range</div>
+          <div class="prod-card-desc">Under-eye creams, gels, serums — targeted formulas to reduce dark circles, puffiness & fine lines.</div>
+          <div class="prod-card-footer">
+            <span class="prod-label">Dermatologist Tested</span>
+            <span class="prod-arrow">→</span>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img" style="background:linear-gradient(135deg,#f0f7da,#d4edda)">
+          <span class="prod-cat-tag">Wellness</span>
+          <span style="font-size:3.5rem">🌿</span>
+        </div>
+        <div class="prod-card-body">
+          <div class="prod-card-name">Natural & Organic Range</div>
+          <div class="prod-card-desc">100% organic, chemical-free products using certified natural ingredients — perfect for eco-conscious brands.</div>
+          <div class="prod-card-footer">
+            <span class="prod-label">Organic Certified</span>
+            <span class="prod-arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:auto">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">Why Brands Trust Us<br>For Their Products</h2>
+      <div class="divider" style="margin:auto;background:linear-gradient(90deg,var(--green-soft),rgba(255,255,255,0.2))"></div>
+      <p class="section-desc">We combine manufacturing expertise, natural formulations, and complete branding support to help you launch a successful beauty brand.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🏭</div>
+        <div class="why-title">GMP Certified Factory</div>
+        <div class="why-desc">Our manufacturing facility follows Good Manufacturing Practices with ISO certification — ensuring highest quality standards in every batch.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌿</div>
+        <div class="why-title">100% Natural Ingredients</div>
+        <div class="why-desc">We source the finest natural botanicals, herbs, and plant extracts. No harmful chemicals — pure, clean beauty formulations only.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏷️</div>
+        <div class="why-title">Complete Private Labeling</div>
+        <div class="why-desc">Your brand, your label, our product. We handle custom packaging design, logo printing, and complete branding solutions.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔬</div>
+        <div class="why-title">Custom Formulations</div>
+        <div class="why-desc">Our in-house R&D team can create unique formulas tailored to your target market — from Ayurvedic to K-beauty inspired formulations.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📦</div>
+        <div class="why-title">Low MOQ, Fast Delivery</div>
+        <div class="why-desc">Minimum orders starting from 500 units. Quick turnaround time with on-time delivery — whether you order 500 or 50,000 units.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <div class="why-title">End-to-End Support</div>
+        <div class="why-desc">From product selection to branding to dispatch — our dedicated team supports you at every step of your brand journey.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding:5rem 2rem;background:#fff">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:auto;margin-bottom:0">
+      <span class="section-label">Gallery</span>
+      <h2 class="section-title">Our Products & Facility</h2>
+      <div class="divider" style="margin:auto"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-item">
+        <div class="gal-box bg-g1" style="height:280px;flex-direction:column;gap:.5rem">
+          <span style="font-size:4rem">🧴</span>
+          <span style="font-size:.85rem;font-weight:500;color:var(--green-dark)">Serum Collection</span>
+        </div>
+        <div class="gal-overlay"><span class="gal-label">Face Serums</span></div>
+      </div>
+      <div class="gal-item">
+        <div class="gal-box bg-g2" style="flex-direction:column;gap:.4rem">
+          <span style="font-size:2.8rem">🌸</span>
+          <span style="font-size:.78rem;font-weight:500;color:var(--green-dark)">Rose Range</span>
+        </div>
+        <div class="gal-overlay"><span class="gal-label">Rose Products</span></div>
+      </div>
+      <div class="gal-item">
+        <div class="gal-box bg-g3" style="flex-direction:column;gap:.4rem">
+          <span style="font-size:2.8rem">🫧</span>
+          <span style="font-size:.78rem;font-weight:500;color:var(--green-dark)">Body Wash</span>
+        </div>
+        <div class="gal-overlay"><span class="gal-label">Body Care</span></div>
+      </div>
+      <div class="gal-item">
+        <div class="gal-box bg-g4" style="height:280px;flex-direction:column;gap:.5rem">
+          <span style="font-size:4rem">💆</span>
+          <span style="font-size:.85rem;font-weight:500;color:var(--green-dark)">Hair Care Line</span>
+        </div>
+        <div class="gal-overlay"><span class="gal-label">Hair Products</span></div>
+      </div>
+      <div class="gal-item">
+        <div class="gal-box bg-g5" style="flex-direction:column;gap:.4rem">
+          <span style="font-size:2.8rem">🌿</span>
+          <span style="font-size:.78rem;font-weight:500;color:var(--green-dark)">Organic Line</span>
+        </div>
+        <div class="gal-overlay"><span class="gal-label">Organic Range</span></div>
+      </div>
+      <div class="gal-item">
+        <div class="gal-box" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);flex-direction:column;gap:.4rem">
+          <span style="font-size:2.8rem">🏭</span>
+          <span style="font-size:.78rem;font-weight:500;color:var(--green-dark)">Our Factory</span>
+        </div>
+        <div class="gal-overlay"><span class="gal-label">Manufacturing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:auto">
+      <span class="section-label">Contact Us</span>
+      <h2 class="section-title">Let's Build Your Beauty Brand Together</h2>
+      <div class="divider" style="margin:auto"></div>
+      <p class="section-desc" style="margin:auto">Ready to launch your cosmetic brand? Fill in the form and our team will reach out within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Factory Address</strong>
+            <span>123, Industrial Area, Phase 2<br>Your City, State — 000000</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong>Phone / WhatsApp</strong>
+            <span>+91 98765 43210</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div class="info-text">
+            <strong>Email</strong>
+            <span>info@glownaturecosmetics.com</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <strong>Working Hours</strong>
+            <span>Monday – Saturday: 9 AM – 6 PM</span>
+          </div>
+        </div>
+        <div style="background:var(--green-pale);border-radius:16px;padding:1.5rem;margin-top:.5rem">
+          <div style="font-size:.9rem;font-weight:500;color:var(--green-dark);margin-bottom:.5rem">🌿 Why Partner With Us?</div>
+          <div style="font-size:.8rem;color:var(--text-mid);line-height:1.7;font-weight:300">Private labeling • Custom formulas • Low MOQ • Fast delivery • Complete branding support</div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Full Name">
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" placeholder="+91 XXXXX XXXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Business Type</label>
+            <select>
+              <option>Select Business Type</option>
+              <option>Startup / New Brand</option>
+              <option>Existing Brand</option>
+              <option>Distributor / Wholesaler</option>
+              <option>Online Seller (Amazon, Flipkart)</option>
+              <option>Salon / Spa Owner</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Product Interest</label>
+            <select>
+              <option>Select Product Category</option>
+              <option>Face Care (Serum, Moisturizer, Facewash)</option>
+              <option>Body Care (Lotion, Scrub, Oil)</option>
+              <option>Hair Care (Shampoo, Oil, Serum)</option>
+              <option>Complete Range</option>
+              <option>Custom Formulation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message / Requirements</label>
+            <textarea rows="4" placeholder="Tell us about your requirements — product type, quantity, packaging preferences, etc."></textarea>
+          </div>
+          <button class="submit-btn" onclick="handleSubmit()">Send Enquiry →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">GlowNature <span>Cosmetics</span></div>
+        <p class="footer-tagline">Premium cosmetic manufacturer offering private label solutions with 100% natural ingredients. Your brand, our expertise.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">Face Care</a></li>
+          <li><a href="#">Body Care</a></li>
+          <li><a href="#">Hair Care</a></li>
+          <li><a href="#">Lip Care</a></li>
+          <li><a href="#">Eye Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Private Labeling</a></li>
+          <li><a href="#">Custom Formulation</a></li>
+          <li><a href="#">Bulk Manufacturing</a></li>
+          <li><a href="#">Packaging Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Quality Standards</a></li>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 GlowNature Cosmetics. All rights reserved.</span>
+      <span>Made with 🌿 Natural Goodness</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const el=document.querySelector(a.getAttribute('href'));
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  });
+});
+function handleSubmit(){
+  const btn=document.querySelector('.submit-btn');
+  btn.textContent='✓ Enquiry Sent! We\'ll contact you soon.';
+  btn.style.background='var(--green-dark)';
+  setTimeout(()=>{btn.textContent='Send Enquiry →';btn.style.background='';},3000);
+}
+</script>
+</body>
+</html>
